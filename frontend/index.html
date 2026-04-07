@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Error Explainer</title>
+    <!-- Importing a clean, modern font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>AI Error Explainer</h1>
+            <p class="subtitle">Understand and fix your code issues instantly.</p>
+        </header>
+
+        <!-- Input Section -->
+        <main>
+            <section class="card input-section">
+                <textarea id="error-input" placeholder="Paste your programming error here..."></textarea>
+                <div class="actions">
+                    <button class="btn btn-secondary" id="clear-btn">Clear</button>
+                    <button class="btn btn-primary" id="analyze-btn">Analyze Error</button>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <section id="loading-indicator" class="hidden loading-container">
+                <div class="spinner"></div>
+                <p>Analyzing...</p>
+            </section>
+
+            <!-- Error Handling / API Fallback -->
+            <section id="api-error" class="hidden card alert-card">
+                <p id="api-error-text">An error occurred while communicating with the server.</p>
+            </section>
+
+            <!-- Output Section -->
+            <section id="output-section" class="hidden">
+                <div class="card panel">
+                    <div class="panel-header">
+                        <span class="icon">💡</span>
+                        <h2>Error Explanation</h2>
+                    </div>
+                    <div id="explanation-content" class="content"></div>
+                </div>
+
+                <div class="card panel">
+                    <div class="panel-header">
+                        <span class="icon">🔧</span>
+                        <h2>Solution</h2>
+                    </div>
+                    <div id="solution-content" class="content"></div>
+                </div>
+
+                <div class="card panel">
+                    <div class="panel-header">
+                        <span class="icon">🛡️</span>
+                        <h2>Tips</h2>
+                    </div>
+                    <div id="tips-content" class="content"></div>
+                </div>
+                
+                <!-- Fallback panel if parsing fails -->
+                <div class="card panel" id="fallback-panel" style="display: none;">
+                    <div class="panel-header">
+                        <span class="icon">📝</span>
+                        <h2>Analysis Result</h2>
+                    </div>
+                    <div id="fallback-content" class="content"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Include external library for markdown parsing if needed, but keeping it vanilla as requested. We will use a simple regex replacing function in script.js to handle bold / code blocks -->
+    <script src="script.js"></script>
+</body>
+</html>
