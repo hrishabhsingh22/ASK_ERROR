@@ -1,26 +1,33 @@
-# AI Error Explainer API
+# AI Error Explainer
 
-FastAPI backend integrated with OpenAI to analyze programming errors.
+AI powered debugging assistant using FastAPI and Groq.
 
 ## Features
 
-Error explanation  
-Root cause analysis  
-Fix suggestions  
-Beginner explanation  
+AI error analysis
+Cause detection
+Fix suggestions
+Prevention tips
 
 ## Tech Stack
 
-FastAPI  
-OpenAI API  
-Python  
+FastAPI
+Groq API
+Python
+JavaScript
 
-## Run
+## Run Backend
 
 pip install -r requirements.txt
 
 uvicorn backend.main:app --reload
 
-## API Docs
+## Open frontend
 
-http://127.0.0.1:8000/docs
+Open index.html with Live Server.
+
+## Example Errors
+
+ModuleNotFoundError
+ServerSelectionTimeoutError
+ValueError
