@@ -1,22 +1,27 @@
 def error_prompt(error):
 
     return f"""
-You are a senior software engineer.
+You are an expert software engineer.
 
-Analyze this programming error and provide:
+Analyze this programming error:
 
-Meaning:
-(Simple explanation)
-
-Possible Causes:
-(List causes)
-
-Fix:
-(Step by step solution)
-
-Prevention:
-(How to avoid)
-
-Error:
+ERROR:
 {error}
+
+Return response EXACTLY in this format (use these exact words):
+
+MEANING:
+Explain clearly.
+
+CAUSES:
+List bullet points.
+
+SOLUTION:
+Step by step fix.
+
+PREVENTION:
+Tips to avoid.
+
+Do NOT use markdown headings like ###.
+Do NOT change section names.
 """

@@ -1,45 +1,54 @@
 import os
 
-from openai import OpenAI
+from groq import Groq
 
 from dotenv import load_dotenv
 
+
+# Load environment variables
 load_dotenv()
 
-client = OpenAI(
 
-    api_key=os.getenv("OPENAI_API_KEY")
+# Create Groq client
+client = Groq(
+
+    api_key=os.getenv("GROQ_API_KEY")
 
 )
 
+
 def analyze_error_with_ai(prompt):
 
-    response = client.chat.completions.create(
+    try:
 
-        model="gpt-4.1-mini",
+        response = client.chat.completions.create(
 
-        messages=[
+            model="llama-3.1-8b-instant",
 
-            {
+            messages=[
 
-                "role":"system",
+                {
 
-                "content":"You are an expert software engineer"
+                    "role":"system",
 
-            },
+                    "content":"You are an expert software engineer. Explain programming errors clearly."
 
-            {
+                },
 
-                "role":"user",
+                {
 
-                "content":prompt
+                    "role":"user",
 
-            }
+                    "content":prompt
 
-        ],
+                }
 
-        temperature=0.3
+            ]
 
-    )
+        )
 
-    return response.choices[0].message.content
+        return response.choices[0].message.content
+
+    except Exception as e:
+
+        return f"AI service error: {str(e)}"
