@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.models import ErrorRequest
 from backend.prompts import error_prompt
-from backend.openai_service import analyze_error_with_ai
+from backend.ai_service import analyze_error_with_ai
 
 
 # Create FastAPI app
